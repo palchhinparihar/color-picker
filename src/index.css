@@ -1,0 +1,122 @@
+
+:root {
+	--max-width: 720px;
+	--gap: 12px;
+	--item-size: 72px;
+	--radius: 10px;
+	--shadow-strong: 0 8px 18px rgba(0,0,0,0.18);
+	--shadow-soft: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+html, body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	background: linear-gradient(180deg, #f7f9fc 0%, #ffffff 100%);
+	color: #111827;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.color-picker {
+	max-width: var(--max-width);
+	margin: 2.25rem auto;
+	padding: 1.25rem 1rem;
+	background: rgba(255,255,255,0.6);
+	border-radius: 14px;
+	box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255,255,255,0.6);
+	text-align: left;
+}
+
+.color-picker h1 {
+	margin: 0 0 0.25rem 0;
+	font-size: 1.25rem;
+	font-weight: 600;
+}
+
+.color-picker p {
+	margin: 0 0 1rem 0;
+	color: #6b7280;
+	font-size: 0.95rem;
+}
+
+.class-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+	gap: var(--gap);
+	align-items: center;
+}
+
+.color-item {
+	height: var(--item-size);
+	border-radius: var(--radius);
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+	transition: transform 150ms ease, box-shadow 150ms ease, opacity 120ms ease;
+	box-shadow: var(--shadow-soft);
+	user-select: none;
+	outline: none;
+}
+
+.color-item:focus {
+	transform: translateY(-3px);
+	border: 2px solid #2563eb;
+	box-shadow: var(--shadow-strong);
+}
+
+.color-item.focused {
+	transform: scale(1.05);
+	box-shadow: var(--shadow-strong);
+}
+
+.color-item:hover {
+	transform: translateY(-2px);
+}
+
+.color-code {
+	position: absolute;
+	bottom: 8px;
+	left: 8px;
+	right: 8px;
+	padding: 4px 8px;
+	background: rgba(0,0,0,0.45);
+	color: #ffffff;
+	font-size: 12px;
+	border-radius: 8px;
+	text-align: center;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+	backdrop-filter: blur(4px);
+}
+
+/* Improve readability for very light backgrounds (approximate) */
+.color-item[style*="#ff"] .color-code,
+.color-item[style*="#f"] .color-code {
+	color: #111;
+	background: rgba(255,255,255,0.85);
+	text-shadow: none;
+}
+
+@media (max-width: 420px) {
+	.color-picker {
+		margin: 1rem;
+		padding: 0.75rem;
+	}
+
+	.color-item {
+		height: 56px;
+		border-radius: 8px;
+	}
+
+	.color-code {
+		font-size: 11px;
+		bottom: 6px;
+		left: 6px;
+		right: 6px;
+	}
+}

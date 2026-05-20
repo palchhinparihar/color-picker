@@ -1,10 +1,11 @@
-function App() {
+import ColorPicker from "./components/ColorPicker";
 
+function App() {
   return (
     <>
-      <div>Color Picker</div>
+      <ColorPicker />
     </>
   )
 }
 
-export default App
+export default App;
